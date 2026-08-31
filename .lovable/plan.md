@@ -1,0 +1,67 @@
+# TDI Metro Intelligence — DMTCL Security Command Center
+
+A cinematic, dark command-and-control web application built around two visual anchors: an interactive 3D **Digital Twin** of a metro station and an **AI Reasoning** panel. The anchor demo is the unattended black backpack on Platform 2, CAM-041, 21:34:08.
+
+## Design system
+
+- Deep navy/charcoal surfaces, subtle glass and brushed-metal panels, hairline borders, very low glow.
+- Semantic tokens only: `critical` (red), `warning` (amber), `nominal` (green), restrained blue accent, neutral steel greys.
+- Condensed technical typography for labels/IDs (uppercase, tracked), large numerals for metrics. No gradients-as-decoration, no neon, no cartoon icons. Lucide icons at small sizes.
+- All tokens defined in `src/styles.css`; no hardcoded color utilities in components.
+
+## Navigation & pages
+
+Persistent top status bar + top nav: Overview, Live Operations, Digital Twin, Events, Cameras, Analytics, Evidence.
+
+- **Overview (default, `/`)** — command composition, not SaaS cards:
+  - Top: compact status strip (TDI Metro Intelligence / DMTCL / System Operational / Cameras Online 118/124 / Active Incidents / live clock / Security Status).
+  - Center: large 3D Digital Twin viewport with overlaid controls.
+  - Left: live security event stream + system status + crowd intelligence summary.
+  - Right: critical incident details + AI Reasoning timeline + action buttons + mobile alert simulation card.
+  - Bottom: 6-feed camera wall strip + interactive operational timeline.
+- **Live Operations** — full camera wall (larger grid), active alert queue, dispatch state.
+- **Digital Twin** — full-bleed twin with floor navigation, marker layer toggles, camera/incident/sensor inspector drawer.
+- **Events (Event Memory)** — searchable, filterable history (date, station, camera, type, severity). Selecting a historical event flies the Digital Twin camera to its location.
+- **Cameras** — camera registry table + detail panel (metadata, status, recent events, preview).
+- **Analytics** — incidents by type/station, response time, peak crowd periods, recurring locations, camera health, unresolved incidents. Clean executive charts (Recharts).
+- **Evidence** — event evidence packages: timestamp, camera, captured frames, timeline, location, metadata, EXPORT EVIDENCE.
+
+## Digital Twin (React Three Fiber)
+
+Procedural station geometry, structured so a real GLB can replace it later: a `StationModel` component behind a `StationSource` boundary — swapping to `useGLTF('/models/station.glb')` requires no other changes. Marker positions live in data, not geometry.
+
+Geometry: two platforms, tracks, a train at Platform 2, platform screen doors, structural columns, escalators, stairs, ticket gates, concourse corridors, two entrances, ceiling grid. Realistic proportions, restrained palette matching the UI, `<Environment>` with local Lightformers (no CDN preset), soft shadows, mild fog.
+
+Interaction: OrbitControls (rotate/zoom/pan), reset camera, floor switch (Concourse / Platform), ~20 clickable camera markers (CAM-001…CAM-041 style), incident markers (critical/warning/normal), sensor markers, hover highlight, selected-object outline + label, and an animated camera fly-to for a selected event or "VIEW LOCATION".
+
+## Demo scenario & data model
+
+Central event: Suspicious / Unattended Object — Platform 2, CAM-041, 21:34:08, black backpack, stationary 03:17, associated person no longer in proximity, security personnel notified, confidence 0.94.
+
+AI Reasoning renders as machine-log rows (timestamp + terse observation), not chat: 21:30:51 person enters zone → 21:31:14 backpack placed → 21:31:20 person moves away → 21:32:30 object stationary → 21:34:08 condition confirmed → 21:34:08 alert generated. A staged reveal (~10s, replayable) walks the sequence detect → reason → locate → alert → twin focus → respond.
+
+Event model in `src/data/types.ts`:
+
+```text
+Event { id, type, severity, station, floor, platform, cameraId,
+        timestamp, duration, confidence, status, reasoning[],
+        location {x,y,z}, evidence[], assignedResponse }
+```
+
+Event types: Suspicious Object, Intrusion, Crowd, Person Down, Fire/Smoke, Fighting, Restricted Area, System Alert.
+
+Actions on the incident: VIEW CAMERA, VIEW DIGITAL TWIN, ACKNOWLEDGE, DISPATCH, EXPORT EVIDENCE — all wired to real UI state (status changes, twin focus, camera selection, toast confirmations).
+
+## Camera wall & crowd intelligence
+
+Six representative feeds with camera ID, location, status, event indicator; not all active (one offline, one degraded), CAM-041 showing the suspicious-object scene with a tracking box overlay. Generated static frame imagery used as placeholder stills with a subtle scanline/timestamp overlay.
+
+Crowd panel: Platform 1 NORMAL, Platform 2 ELEVATED, Concourse NORMAL, Exit A HIGH FLOW — compact, secondary weight.
+
+## Technical notes
+
+- TanStack Start file routes; one route file per page, each with its own `head()` metadata.
+- `three`, `@react-three/fiber@^9`, `@react-three/drei@^10`, `@types/three`; twin mounted on client-only routes (`ssr: false`) so `<Canvas>` never server-renders.
+- Shared app state (selected event, selected camera, twin focus target, floor, playback step) in a lightweight React context under `src/state/`.
+- All data mocked in `src/data/` behind typed accessors so real APIs can drop in later. No auth, no backend.
+- Verified in-browser with screenshots before delivery (twin renders, markers clickable, no console errors).
