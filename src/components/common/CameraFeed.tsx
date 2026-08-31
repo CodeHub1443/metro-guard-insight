@@ -1,8 +1,9 @@
 import { AlertTriangle, VideoOff } from "lucide-react";
 
-import { imageForScene, type FeedBox } from "@/data/cctv";
+import { imageForScene, peopleForScene, type FeedBox } from "@/data/cctv";
 import type { CameraScene, CameraStatus } from "@/data/types";
 import { cn } from "@/lib/utils";
+
 
 /**
  * CCTV frame. Renders a realistic surveillance still with the compressed,
