@@ -61,6 +61,7 @@ export function CameraWall({
                 scene={c.scene}
                 src={frame.src}
                 box={isAlert ? frame.box : undefined}
+                people={frame.people}
                 cameraId={c.id}
                 label={c.label}
                 status={c.status}

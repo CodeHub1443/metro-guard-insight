@@ -70,6 +70,7 @@ export function IncidentPanel({ className }: { className?: string }) {
             scene={camera?.scene ?? "platform-object"}
             src={frame.src}
             box={frame.box}
+            people={frame.people}
             cameraId={e.cameraId}
             label={camera?.label ?? e.platform}
             timestamp={e.timestamp}

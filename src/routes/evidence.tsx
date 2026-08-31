@@ -4,7 +4,9 @@ import { FileText } from "lucide-react";
 import { CameraFeed } from "@/components/common/CameraFeed";
 import { EventStream } from "@/components/panels/EventStream";
 import { Field } from "@/components/common/severity";
+import { sceneObjectBox } from "@/data/cctv";
 import { cameraById } from "@/data/station";
+
 import { useCommand } from "@/state/command-context";
 
 export const Route = createFileRoute("/evidence")({
