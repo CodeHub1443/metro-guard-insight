@@ -84,6 +84,29 @@ export function CameraFeed({
           {/* compression / low-light noise treatment */}
           <div className="pointer-events-none absolute inset-0 bg-[oklch(0.18_0.02_252)]/25 mix-blend-multiply" />
 
+          {persons.map((p, i) => (
+            <div
+              key={`p-${i}`}
+              className="pointer-events-none absolute border border-primary/80"
+              style={{
+                left: `${p.left}%`,
+                top: `${p.top}%`,
+                width: `${p.width}%`,
+                height: `${p.height}%`,
+              }}
+            >
+              <span
+                className={cn(
+                  "label-tech absolute -top-[12px] left-0 whitespace-nowrap bg-primary/85 px-0.5 text-primary-foreground",
+                  dense ? "text-[7px] leading-[11px]" : "text-[8px] leading-[12px]",
+                )}
+              >
+                person_{i + 1}
+              </span>
+            </div>
+          ))}
+
+
           {marked && box && (
             <div
               className="pointer-events-none absolute border-2 border-critical"
