@@ -23,6 +23,7 @@ export function CameraFeed({
   onClick,
   className,
   dense,
+  height,
 }: {
   scene: CameraScene;
   /** Explicit frame source; falls back to the scene still. */
@@ -38,6 +39,8 @@ export function CameraFeed({
   onClick?: () => void;
   className?: string;
   dense?: boolean;
+  /** Fixed height class (e.g. "h-32"); replaces the default 16:9 box. */
+  height?: string;
 }) {
   const offline = status === "OFFLINE" || scene === "offline";
   const image = src ?? imageForScene(scene);
@@ -47,7 +50,8 @@ export function CameraFeed({
       type="button"
       onClick={onClick}
       className={cn(
-        "group relative block aspect-video w-full overflow-hidden border bg-background text-left transition-colors",
+        "group relative block w-full overflow-hidden border bg-background text-left transition-colors",
+        height ?? "aspect-video",
         selected ? "border-primary" : "border-border hover:border-border-strong",
         marked && "border-critical",
         className,
