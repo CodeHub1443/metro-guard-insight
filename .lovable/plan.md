@@ -35,15 +35,16 @@ Controls: run, replay, skip-to-end. No randomness, no network dependency, no tim
 
 Persistent top status bar + top nav: Overview, Live Operations, Digital Twin, Events, Cameras, Analytics, Evidence.
 
-- **Overview (default, `/`)** — command composition, not SaaS cards:
-  - Top: compact status strip (TDI Metro Intelligence / DMTCL / System Operational / Cameras Online 118/124 / Active Incidents / live clock / Security Status).
-  - Center: large 3D Digital Twin viewport with overlaid controls.
-  - Left: live security event stream + system status + crowd intelligence summary.
-  - Right: critical incident details + AI Reasoning timeline + action buttons + mobile alert simulation card.
+- **Overview (default, `/`)** — a command composition, deliberately *not* a KPI-card dashboard. Hierarchy: (1) Digital Twin, (2) active incident, (3) AI Context & Reasoning, (4) exact physical location, (5) response actions. Metrics and analytics are small, secondary, low-contrast.
+  - Top: compact status strip (TDI Metro Intelligence / DMTCL / System Operational / Cameras Online 118/124 / Active Incidents / live clock / Security Status) plus the RUN SECURITY SCENARIO control.
+  - Center: large 3D Digital Twin viewport with overlaid operational controls.
+  - Left: live security event stream, system status, compact crowd intelligence.
+  - Right: dominant incident block + AI Context & Reasoning + actions + mobile alert.
   - Bottom: 6-feed camera wall strip + interactive operational timeline.
+  - Incident block is typographic, not a conventional card — four oversized labelled statements: **WHAT** Suspicious Object · **WHERE** Platform 2 · CAM-041 · **WHEN** 21:34:08 · **WHY** Associated person no longer detected in proximity · **ACTION** Security personnel notified. Full metadata (severity, floor, duration, confidence 0.94, status, assigned response) sits beneath in a dense technical strip.
 - **Live Operations** — full camera wall (larger grid), active alert queue, dispatch state.
 - **Digital Twin** — full-bleed twin with floor navigation, marker layer toggles, camera/incident/sensor inspector drawer.
-- **Events (Event Memory)** — searchable, filterable history (date, station, camera, type, severity). Selecting a historical event flies the Digital Twin camera to its location.
+- **Events (Event Memory)** — searchable, filterable history (date, station, camera, type, severity). Selecting any historical event loads its details, its reasoning timeline, its evidence frames and its exact location, and flies the Digital Twin camera there — demonstrating that TDI remembers, not just detects.
 - **Cameras** — camera registry table + detail panel (metadata, status, recent events, preview).
 - **Analytics** — incidents by type/station, response time, peak crowd periods, recurring locations, camera health, unresolved incidents. Clean executive charts (Recharts).
 - **Evidence** — event evidence packages: timestamp, camera, captured frames, timeline, location, metadata, EXPORT EVIDENCE.
