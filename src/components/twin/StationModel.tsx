@@ -226,6 +226,90 @@ export function StationModel({ floor }: Props) {
       ))}
       <Stairs x={18} z={WORLD.platform2Z - 2.4} />
       <Stairs x={-18} z={WORLD.platform1Z + 2.4} />
+
+      {/* ---------------- Platform furniture, signage, passengers ---------------- */}
+      {[WORLD.platform1Z, WORLD.platform2Z].map((z) => {
+        const wall = z > 0 ? z + 3.6 : z - 3.6;
+        return (
+          <group key={`furn-${z}`}>
+            {range(-22, 22, 11).map((x) => (
+              <Bench key={`bench-${z}-${x}`} x={x} z={wall + (z > 0 ? -0.7 : 0.7)} />
+            ))}
+            {range(-18, 18, 12).map((x) => (
+              <Sign key={`sign-${z}-${x}`} x={x} z={wall} />
+            ))}
+          </group>
+        );
+      })}
+
+      <Passengers />
+    </group>
+  );
+}
+
+/** Static crowd — enough to read as an operating station, not a simulation. */
+function Passengers() {
+  const people = useMemo(
+    () => [
+      [-20, WORLD.platform1Z + 1],
+      [-14, WORLD.platform1Z - 1.4],
+      [-6, WORLD.platform1Z + 0.6],
+      [2, WORLD.platform1Z - 0.8],
+      [14, WORLD.platform1Z + 1.2],
+      [-22, WORLD.platform2Z - 1],
+      [-15, WORLD.platform2Z + 1.2],
+      [-9, WORLD.platform2Z - 0.6],
+      [-2, WORLD.platform2Z + 0.9],
+      [16, WORLD.platform2Z - 1.2],
+      [22, WORLD.platform2Z + 0.8],
+    ],
+    [],
+  );
+  return (
+    <group>
+      {people.map(([x, z], i) => (
+        <mesh key={i} position={[x!, 1.85, z!]} castShadow>
+          <capsuleGeometry args={[0.2, 0.8, 4, 8]} />
+          <meshStandardMaterial color={TWIN.person} roughness={0.85} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function Bench({ x, z }: { x: number; z: number }) {
+  return (
+    <group position={[x, 1, z]}>
+      <mesh position={[0, 0.45, 0]} castShadow>
+        <boxGeometry args={[2.4, 0.12, 0.6]} />
+        <meshStandardMaterial color={TWIN.metal} metalness={0.4} roughness={0.6} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[s * 1, 0.22, 0]}>
+          <boxGeometry args={[0.12, 0.44, 0.5]} />
+          <meshStandardMaterial color={TWIN.metal} metalness={0.5} roughness={0.5} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
+function Sign({ x, z }: { x: number; z: number }) {
+  return (
+    <group position={[x, 1, z]}>
+      <mesh position={[0, 3.1, 0]}>
+        <boxGeometry args={[2.6, 0.6, 0.08]} />
+        <meshStandardMaterial
+          color={TWIN.accent}
+          emissive={TWIN.accent}
+          emissiveIntensity={0.35}
+          roughness={0.6}
+        />
+      </mesh>
+      <mesh position={[0, 3.55, 0]}>
+        <boxGeometry args={[0.08, 0.3, 0.08]} />
+        <meshStandardMaterial color={TWIN.metal} metalness={0.5} roughness={0.5} />
+      </mesh>
     </group>
   );
 }

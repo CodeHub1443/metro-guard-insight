@@ -163,29 +163,36 @@ export function IncidentMarker({
       onPointerOver={() => onSelect && (document.body.style.cursor = "pointer")}
       onPointerOut={() => (document.body.style.cursor = "auto")}
     >
+      {/* incident point */}
+      <mesh position={[0, 0.12, 0]}>
+        <sphereGeometry args={[0.16, 16, 16]} />
+        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.9} />
+      </mesh>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
-        <ringGeometry args={[0.7, 0.86, 40]} />
-        <meshBasicMaterial color={color} transparent opacity={0.85} />
+        <ringGeometry args={[0.5, 0.6, 40]} />
+        <meshBasicMaterial color={color} transparent opacity={0.8} />
       </mesh>
+      {/* pulsing radius */}
       <mesh ref={ring} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}>
-        <ringGeometry args={[0.86, 1, 40]} />
-        <meshStandardMaterial color={color} transparent opacity={0.4} emissive={color} />
+        <ringGeometry args={[0.62, 0.7, 40]} />
+        <meshStandardMaterial color={color} transparent opacity={0.35} emissive={color} />
       </mesh>
-      <mesh ref={beam} position={[0, 2.4, 0]}>
-        <cylinderGeometry args={[0.18, 0.18, 4.8, 12, 1, true]} />
+      {/* thin locator beam */}
+      <mesh ref={beam} position={[0, 1.9, 0]}>
+        <cylinderGeometry args={[0.05, 0.05, 3.8, 8, 1, true]} />
         <meshStandardMaterial
           color={color}
           emissive={color}
-          emissiveIntensity={0.6}
+          emissiveIntensity={0.5}
           transparent
-          opacity={0.16}
+          opacity={0.14}
           depthWrite={false}
         />
       </mesh>
       {active && (
-        <Html position={[0, 5.2, 0]} center distanceFactor={26} style={{ pointerEvents: "none" }}>
+        <Html position={[0, 4.2, 0]} center distanceFactor={22} style={{ pointerEvents: "none" }}>
           <div className="min-w-[150px] border-l-2 border-l-critical border-y border-r border-border-strong bg-background/92 px-2 py-1">
-            <div className="label-tech text-[10px] text-critical">{label}</div>
+            <div className="label-tech text-[12px] leading-tight text-critical">{label}</div>
             <div className="font-mono text-[10px] text-muted-foreground">{sublabel}</div>
           </div>
         </Html>

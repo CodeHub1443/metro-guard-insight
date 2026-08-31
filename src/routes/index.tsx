@@ -38,7 +38,7 @@ function OverviewPage() {
           <CameraWall count={6} columns={3} />
         </div>
 
-        <div className="grid min-h-0 grid-rows-[1fr_1.1fr_0.9fr] gap-2">
+        <div className="grid min-h-0 grid-rows-[1.25fr_1.05fr_0.7fr] gap-2">
           <IncidentPanel />
           <AIContextPanel />
           <EventMemory />

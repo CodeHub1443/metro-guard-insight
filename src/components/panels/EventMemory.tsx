@@ -67,29 +67,41 @@ export function EventMemory({ className }: { className?: string }) {
             <button
               onClick={() => {
                 selectEvent(e.id);
-                focusOn(e.location, `${e.id} · ${e.type}`, e.cameraId);
+                focusOn(e.location, `${e.type.toUpperCase()} · ${e.platform}`, e.cameraId);
               }}
-              className="flex w-full items-start gap-2.5 px-3 py-2 text-left transition-colors hover:bg-surface-raised"
+              className={cn(
+                "flex w-full items-start gap-2.5 px-3 py-2 text-left transition-colors hover:bg-surface-raised",
+                selectedEvent.id === e.id && "bg-surface-raised",
+              )}
             >
-              <History className="mt-[3px] h-3 w-3 shrink-0 text-muted-foreground" />
+              <SeverityDot severity={e.severity} />
               <span className="min-w-0 flex-1">
-                <span className="flex items-center gap-2">
-                  <SeverityDot severity={e.severity} />
-                  <span className="font-mono text-[11px] text-foreground">{e.type}</span>
-                  <span className="font-mono text-[10px] text-muted-foreground">
-                    {e.date} {e.timestamp}
-                  </span>
+                <span className="label-tech block text-[10px] tabular-nums text-muted-foreground">
+                  {shortDate(e.date)} · {e.timestamp.slice(0, 5)}
                 </span>
-                <span className="mt-0.5 block truncate font-mono text-[10px] text-muted-foreground">
-                  {e.platform} · {e.cameraId} · {e.action}
+                <span className="label-tech mt-0.5 block truncate text-[13px] text-foreground">
+                  {e.type}
+                </span>
+                <span className="mt-0.5 block truncate font-mono text-[11px] text-muted-foreground">
+                  {e.platform} · {e.cameraId}
                 </span>
               </span>
+              <History className="mt-[3px] h-3 w-3 shrink-0 text-border-strong" />
             </button>
           </li>
         ))}
       </ul>
     </section>
   );
+}
+
+const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+/** 2026-08-29 → "29 AUG" */
+function shortDate(iso: string) {
+  const [, m, d] = iso.split("-");
+  const month = MONTHS[Number(m) - 1] ?? "";
+  return `${d} ${month}`;
 }
 
 function Stat({ label, value }: { label: string; value: string }) {

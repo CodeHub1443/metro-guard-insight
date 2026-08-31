@@ -2,15 +2,33 @@ import { Crosshair, Radio, ShieldCheck, UserCheck } from "lucide-react";
 
 import { CameraFeed } from "@/components/common/CameraFeed";
 import { Field, SeverityDot, StatusTag, severityBorder } from "@/components/common/severity";
+import { feedFrame } from "@/data/cctv";
 import { cameraById } from "@/data/station";
+import { persistenceClock } from "@/demo/scenario";
 import { cn } from "@/lib/utils";
 import { useCommand } from "@/state/command-context";
 
 export function IncidentPanel({ className }: { className?: string }) {
-  const { selectedEvent: e, statusOf, setStatus, focusOn, selectCamera } = useCommand();
+  const {
+    selectedEvent: e,
+    statusOf,
+    setStatus,
+    focusOn,
+    selectCamera,
+    demoPhase,
+    demoT,
+  } = useCommand();
   const status = statusOf(e);
   const camera = cameraById(e.cameraId);
-  const primaryFrame = e.evidence[e.evidence.length - 1];
+  const live = demoPhase !== "idle";
+  const frame = feedFrame({
+    cameraId: e.cameraId,
+    scene: camera?.scene ?? "platform-object",
+    t: demoT,
+    running: live,
+    isPrimaryCamera: true,
+  });
+  const duration = live && e.severity === "critical" ? persistenceClock(demoT) : e.duration;
 
   return (
     <section
@@ -23,38 +41,47 @@ export function IncidentPanel({ className }: { className?: string }) {
       <header className="flex shrink-0 items-center justify-between border-b border-border px-3 py-2">
         <div className="flex items-center gap-2">
           <SeverityDot severity={e.severity} pulse />
-          <h2 className="label-tech text-[11px] text-foreground">{e.type}</h2>
-          <span className="font-mono text-[10px] text-muted-foreground">{e.id}</span>
+          <h2 className="label-tech text-[11px] text-foreground">Active incident</h2>
         </div>
         <StatusTag status={status} />
       </header>
 
+      <div className="shrink-0 border-b border-border px-3 py-2.5">
+        <div className="label-tech text-[20px] leading-none text-critical">{e.type}</div>
+        <div className="mt-1.5 flex items-baseline gap-2 font-mono text-[14px] text-foreground">
+          <span>{e.platform.toUpperCase()}</span>
+          <span className="text-border-strong">·</span>
+          <span>{e.cameraId}</span>
+          <span className="text-border-strong">·</span>
+          <span className="tabular-nums">{e.timestamp}</span>
+        </div>
+      </div>
+
       <div className="grid shrink-0 grid-cols-2 gap-x-3 gap-y-2 border-b border-border px-3 py-2.5">
-        <Field label="What" value={e.object ?? e.type} tone="text-critical" />
-        <Field label="Where" value={`${e.platform} · ${e.cameraId}`} />
-        <Field label="When" value={`${e.timestamp} · ${e.date}`} />
-        <Field label="Duration" value={e.duration} />
-        <Field label="Confidence" value={`${(e.confidence * 100).toFixed(0)}%`} />
+        <Field label="What" value={e.object ?? e.type} tone="text-critical" big />
+        <Field label="Stationary" value={duration} big />
         <Field label="Assigned" value={e.assignedResponse} />
+        <Field label="Confidence" value={`${(e.confidence * 100).toFixed(0)}%`} />
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto">
-        {primaryFrame && (
-          <div className="border-b border-border p-3">
-            <CameraFeed
-              scene={primaryFrame.scene}
-              cameraId={e.cameraId}
-              label={camera?.label ?? e.platform}
-              timestamp={primaryFrame.time}
-              marked={primaryFrame.marked ?? false}
-              markLabel={e.object?.toUpperCase() ?? "DETECTION"}
-              onClick={() => {
-                selectCamera(e.cameraId);
-                focusOn(e.location, `${e.id} · ${e.type}`, e.cameraId);
-              }}
-            />
-          </div>
-        )}
+        <div className="border-b border-border p-3">
+          <CameraFeed
+            scene={camera?.scene ?? "platform-object"}
+            src={frame.src}
+            box={frame.box}
+            cameraId={e.cameraId}
+            label={camera?.label ?? e.platform}
+            timestamp={e.timestamp}
+            height="h-32"
+            marked
+            markLabel={e.object?.toUpperCase() ?? "DETECTION"}
+            onClick={() => {
+              selectCamera(e.cameraId);
+              focusOn(e.location, `${e.type.toUpperCase()} · ${e.platform}`, e.cameraId);
+            }}
+          />
+        </div>
 
         <div className="space-y-2 px-3 py-2.5">
           <div>
@@ -72,7 +99,7 @@ export function IncidentPanel({ className }: { className?: string }) {
         <Action
           icon={<Crosshair className="h-3 w-3" />}
           label="Locate"
-          onClick={() => focusOn(e.location, `${e.id} · ${e.type}`, e.cameraId)}
+          onClick={() => focusOn(e.location, `${e.type.toUpperCase()} · ${e.platform}`, e.cameraId)}
         />
         <Action
           icon={<UserCheck className="h-3 w-3" />}

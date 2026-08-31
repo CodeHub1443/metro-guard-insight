@@ -14,8 +14,8 @@ import { CameraMarker, DemoActors, IncidentMarker, SensorMarker, Sightline } fro
 import { TWIN } from "./materials";
 import { StationModel } from "./StationModel";
 
-const DEFAULT_POS = new Vector3(46, 32, 46);
-const DEFAULT_TARGET = new Vector3(0, 2, 0);
+const DEFAULT_POS = new Vector3(30, 20, 32);
+const DEFAULT_TARGET = new Vector3(0, 2.5, 1);
 const FLY_MS = 1500;
 
 const smooth = (p: number) => p * p * (3 - 2 * p);
@@ -62,7 +62,7 @@ function CameraRig({ focus, resetNonce }: { focus: FocusRequest | null; resetNon
     if (!focus) return;
     const t = new Vector3(focus.position.x, focus.position.y + 1.5, focus.position.z);
     const side = focus.position.z >= 0 ? 1 : -1;
-    const pos = t.clone().add(new Vector3(-6, 9, side * 15));
+    const pos = t.clone().add(new Vector3(-16, 19, side * 30));
     fly(t, pos);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus?.nonce]);
@@ -127,7 +127,8 @@ function Scene(props: SceneProps) {
   return (
     <>
       <color attach="background" args={["#12161d"]} />
-      <fog attach="fog" args={["#12161d", 70, 190]} />
+      <fog attach="fog" args={["#12161d", 48, 130]} />
+
 
       <ambientLight intensity={0.55} />
       <hemisphereLight args={["#8ea5c0", "#12161d", 0.5]} />
@@ -180,8 +181,9 @@ function Scene(props: SceneProps) {
         position={event.location}
         severity={event.severity === "info" ? "nominal" : event.severity}
         label={event.type.toUpperCase()}
-        sublabel={`${event.platform} · ${event.cameraId} · ${event.timestamp}`}
+        sublabel={`${event.platform} · ${event.cameraId}`}
         active={incidentActive}
+        onSelect={() => onSelectCamera(event.cameraId)}
       />
 
       {showSightline && sourceCamera && (
@@ -198,7 +200,7 @@ function Scene(props: SceneProps) {
         incident={INCIDENT_POSITION as Vec3}
       />
 
-      <gridHelper args={[160, 40, "#1d232d", "#1a1f27"]} position={[0, -0.12, 0]} />
+      <gridHelper args={[96, 24, "#1b212a", "#171c24"]} position={[0, -0.12, 0]} />
 
       <CameraRig focus={focus} resetNonce={resetNonce} />
     </>
@@ -232,7 +234,7 @@ export function DigitalTwin({ className, compact = false }: { className?: string
       <Canvas
         shadows
         dpr={[1, 1.75]}
-        camera={{ position: [46, 32, 46], fov: 42, near: 0.5, far: 400 }}
+        camera={{ position: [30, 20, 32], fov: 42, near: 0.5, far: 400 }}
         gl={{ antialias: true }}
       >
         <Suspense fallback={null}>
