@@ -181,8 +181,9 @@ function Scene(props: SceneProps) {
         position={event.location}
         severity={event.severity === "info" ? "nominal" : event.severity}
         label={event.type.toUpperCase()}
-        sublabel={`${event.platform} · ${event.cameraId} · ${event.timestamp}`}
+        sublabel={`${event.platform} · ${event.cameraId}`}
         active={incidentActive}
+        onSelect={() => onSelectCamera(event.cameraId)}
       />
 
       {showSightline && sourceCamera && (
