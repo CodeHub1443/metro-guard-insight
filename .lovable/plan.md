@@ -93,4 +93,5 @@ Crowd panel: Platform 1 NORMAL, Platform 2 ELEVATED, Concourse NORMAL, Exit A HI
 - `three`, `@react-three/fiber@^9`, `@react-three/drei@^10`, `@types/three`; twin mounted on client-only routes (`ssr: false`) so `<Canvas>` never server-renders.
 - Shared app state (selected event, selected camera, twin focus target, floor, playback step) in a lightweight React context under `src/state/`.
 - All data mocked in `src/data/` behind typed accessors so real APIs can drop in later. No auth, no backend.
-- Verified in-browser with screenshots before delivery (twin renders, markers clickable, no console errors).
+- Demo reliability first: the scenario is a pure client-side scripted timeline with fixed durations, no randomness, no fetches; every primary-demo interaction is deterministic and re-runnable. Feature breadth is sacrificed before demo reliability.
+- Verified in-browser with screenshots before delivery (twin renders, markers clickable, full scenario runs end-to-end, no console errors).
