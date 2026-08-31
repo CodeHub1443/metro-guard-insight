@@ -10,14 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalyticsRouteImport } from './routes/analytics'
 import { Route as CamerasRouteImport } from './routes/cameras'
 import { Route as DigitalTwinRouteImport } from './routes/digital-twin'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as EvidenceRouteImport } from './routes/evidence'
 import { Route as LiveOperationsRouteImport } from './routes/live-operations'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalyticsRoute = AnalyticsRouteImport.update({
+  id: '/analytics',
+  path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CamerasRoute = CamerasRouteImport.update({
@@ -35,6 +42,11 @@ const EventsRoute = EventsRouteImport.update({
   path: '/events',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EvidenceRoute = EvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LiveOperationsRoute = LiveOperationsRouteImport.update({
   id: '/live-operations',
   path: '/live-operations',
@@ -43,45 +55,69 @@ const LiveOperationsRoute = LiveOperationsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/cameras': typeof CamerasRoute
   '/digital-twin': typeof DigitalTwinRoute
   '/events': typeof EventsRoute
+  '/evidence': typeof EvidenceRoute
   '/live-operations': typeof LiveOperationsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/cameras': typeof CamerasRoute
   '/digital-twin': typeof DigitalTwinRoute
   '/events': typeof EventsRoute
+  '/evidence': typeof EvidenceRoute
   '/live-operations': typeof LiveOperationsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analytics': typeof AnalyticsRoute
   '/cameras': typeof CamerasRoute
   '/digital-twin': typeof DigitalTwinRoute
   '/events': typeof EventsRoute
+  '/evidence': typeof EvidenceRoute
   '/live-operations': typeof LiveOperationsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cameras' | '/digital-twin' | '/events' | '/live-operations'
-  fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cameras' | '/digital-twin' | '/events' | '/live-operations'
-  id:
-    | '__root__'
+  fullPaths:
     | '/'
+    | '/analytics'
     | '/cameras'
     | '/digital-twin'
     | '/events'
+    | '/evidence'
+    | '/live-operations'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/analytics'
+    | '/cameras'
+    | '/digital-twin'
+    | '/events'
+    | '/evidence'
+    | '/live-operations'
+  id:
+    | '__root__'
+    | '/'
+    | '/analytics'
+    | '/cameras'
+    | '/digital-twin'
+    | '/events'
+    | '/evidence'
     | '/live-operations'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalyticsRoute: typeof AnalyticsRoute
   CamerasRoute: typeof CamerasRoute
   DigitalTwinRoute: typeof DigitalTwinRoute
   EventsRoute: typeof EventsRoute
+  EvidenceRoute: typeof EvidenceRoute
   LiveOperationsRoute: typeof LiveOperationsRoute
 }
 
@@ -92,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analytics': {
+      id: '/analytics'
+      path: '/analytics'
+      fullPath: '/analytics'
+      preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cameras': {
@@ -115,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EventsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/evidence': {
+      id: '/evidence'
+      path: '/evidence'
+      fullPath: '/evidence'
+      preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/live-operations': {
       id: '/live-operations'
       path: '/live-operations'
@@ -127,9 +177,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalyticsRoute: AnalyticsRoute,
   CamerasRoute: CamerasRoute,
   DigitalTwinRoute: DigitalTwinRoute,
   EventsRoute: EventsRoute,
+  EvidenceRoute: EvidenceRoute,
   LiveOperationsRoute: LiveOperationsRoute,
 }
 export const routeTree = rootRouteImport
