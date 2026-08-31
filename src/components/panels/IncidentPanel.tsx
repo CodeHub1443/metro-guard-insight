@@ -73,6 +73,7 @@ export function IncidentPanel({ className }: { className?: string }) {
             cameraId={e.cameraId}
             label={camera?.label ?? e.platform}
             timestamp={e.timestamp}
+            height="h-40"
             marked
             markLabel={e.object?.toUpperCase() ?? "DETECTION"}
             onClick={() => {
