@@ -175,7 +175,7 @@ export function CommandProvider({ children }: { children: ReactNode }) {
     selectedEventId,
     selectEvent,
     selectedCameraId,
-    selectCamera: setSelectedCameraId,
+    selectCamera,
     floor,
     setFloor,
     focus,
