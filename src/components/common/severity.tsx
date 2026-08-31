@@ -57,15 +57,25 @@ export function Field({
   label,
   value,
   tone,
+  big,
 }: {
   label: string;
   value: React.ReactNode;
   tone?: string;
+  big?: boolean;
 }) {
   return (
     <div className="min-w-0">
       <div className="label-tech text-[9px] text-muted-foreground">{label}</div>
-      <div className={cn("truncate font-mono text-[11px] text-foreground", tone)}>{value}</div>
+      <div
+        className={cn(
+          "truncate font-mono text-foreground",
+          big ? "text-[15px] leading-tight" : "text-[11px]",
+          tone,
+        )}
+      >
+        {value}
+      </div>
     </div>
   );
 }
