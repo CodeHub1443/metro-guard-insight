@@ -11,6 +11,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { MobileAlert } from "@/components/panels/MobileAlert";
+import { CommandShell } from "@/components/shell/CommandShell";
+import { CommandProvider } from "@/state/command-context";
 
 function NotFoundComponent() {
   return (
