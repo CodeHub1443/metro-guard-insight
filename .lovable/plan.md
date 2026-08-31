@@ -1,6 +1,28 @@
 # TDI Metro Intelligence — DMTCL Security Command Center
 
-A cinematic, dark command-and-control web application built around two visual anchors: an interactive 3D **Digital Twin** of a metro station and an **AI Reasoning** panel. The anchor demo is the unattended black backpack on Platform 2, CAM-041, 21:34:08.
+A cinematic, dark command-and-control web application built as a **live sales demonstration** for a senior DMTCL security decision-maker. Two visual anchors: an interactive 3D **Digital Twin** of a metro station and an **AI Context & Reasoning** panel. Everything serves one story — the unattended black backpack on Platform 2, CAM-041, 21:34:08.
+
+## Demo Mode — the core experience
+
+A prominent **RUN SECURITY SCENARIO** control sits on the Overview. Activating it runs a deterministic, replayable 10–15 second cinematic sequence driven by a single scripted state machine (`src/demo/scenario.ts`) so every step is reliable in front of an audience:
+
+1. Person enters monitored zone (twin actor + CAM-041 feed overlay)
+2. Backpack placed
+3. Person walks away
+4. Object remains stationary (persistence counter ticks)
+5. Object persistence detected
+6. Associated person no longer in proximity
+7. Suspicious-object condition confirmed
+8. Exact location resolved: Platform 2 / CAM-041
+9. Digital Twin flies to the incident location
+10. CAM-041 becomes the selected camera
+11. AI Context & Reasoning rows reveal progressively
+12. Mobile security alert slides in
+13. Response status changes to NOTIFIED
+14. Final frame reads SEE → UNDERSTAND → LOCATE → ALERT → RESPOND
+
+Controls: run, replay, skip-to-end. No randomness, no network dependency, no timing that can desync from the UI.
+
 
 ## Design system
 
