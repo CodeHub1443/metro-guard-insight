@@ -1,6 +1,7 @@
 import { Video } from "lucide-react";
 
 import { CameraFeed } from "@/components/common/CameraFeed";
+import { feedFrame } from "@/data/cctv";
 import { cameras } from "@/data/station";
 import { CUES } from "@/demo/scenario";
 import { cn } from "@/lib/utils";
@@ -26,7 +27,7 @@ export function CameraWall({
   ].slice(0, count);
 
   const live = demoPhase !== "idle";
-  const flagged = !live || demoT >= CUES.personGone;
+  const flagged = !live || demoT >= CUES.twinFocus;
 
   return (
     <section className={cn("flex min-h-0 flex-col border border-border bg-surface", className)}>
@@ -47,16 +48,19 @@ export function CameraWall({
         >
           {ordered.map((c) => {
             const isAlert = c.id === alertCam;
-            const scene =
-              isAlert && live
-                ? demoT < CUES.objectPlaced
-                  ? "platform-person"
-                  : "platform-object"
-                : c.scene;
+            const frame = feedFrame({
+              cameraId: c.id,
+              scene: c.scene,
+              t: demoT,
+              running: live,
+              isPrimaryCamera: isAlert,
+            });
             return (
               <CameraFeed
                 key={c.id}
-                scene={scene}
+                scene={c.scene}
+                src={frame.src}
+                box={isAlert ? frame.box : undefined}
                 cameraId={c.id}
                 label={c.label}
                 status={c.status}

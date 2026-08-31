@@ -25,11 +25,11 @@ export const INCIDENT_POSITION = { x: 6, y: 1.1, z: 10.4 };
 
 export const cameras: CameraNode[] = [
   // Platform 1
-  cam("CAM-001", "Platform 1 — West End", "platform", "Platform 1", -24, -13.4, "platform-empty"),
-  cam("CAM-002", "Platform 1 — West Mid", "platform", "Platform 1", -12, -13.4, "platform-person"),
-  cam("CAM-003", "Platform 1 — Centre", "platform", "Platform 1", 0, -13.4, "platform-empty"),
-  cam("CAM-004", "Platform 1 — East Mid", "platform", "Platform 1", 12, -13.4, "platform-person"),
-  cam("CAM-005", "Platform 1 — East End", "platform", "Platform 1", 24, -13.4, "platform-empty", "DEGRADED"),
+  cam("CAM-001", "Platform 1 — West End", "platform", "Platform 1", -24, -13.4, "platform-person"),
+  cam("CAM-002", "Escalator — Platform 1 Access", "platform", "Platform 1", -12, -13.4, "escalator"),
+  cam("CAM-003", "Concourse — Paid Area", "platform", "Platform 1", 0, -13.4, "concourse"),
+  cam("CAM-004", "Entrance — Ticketing Hall", "platform", "Platform 1", 12, -13.4, "gates"),
+  cam("CAM-005", "Platform 1 — East End", "platform", "Platform 1", 24, -13.4, "corridor", "DEGRADED"),
   // Track / tunnel mouths
   cam("CAM-006", "Track 1 — West Portal", "platform", "Track 1", -29, -4, "corridor"),
   cam("CAM-007", "Track 2 — East Portal", "platform", "Track 2", 29, 4, "corridor", "OFFLINE"),
