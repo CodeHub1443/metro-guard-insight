@@ -201,3 +201,11 @@ export function useCommand() {
   if (!ctx) throw new Error("useCommand must be used inside CommandProvider");
   return ctx;
 }
+
+// During dev HMR the context module can be re-evaluated while the mounted tree
+// still holds the previous instance, which surfaces as a false
+// "useCommand must be used inside CommandProvider" blank screen. Force a full
+// reload instead of a partial update so provider and consumers stay in sync.
+if (import.meta.hot) {
+  import.meta.hot.invalidate();
+}
