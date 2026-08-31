@@ -115,7 +115,7 @@ function AnalyticsPage() {
           <Metric label="Events (7 days)" value={String(allEvents.length)} />
           <Metric label="Critical events" value={String(critical)} tone="text-critical" />
           <Metric label="Mean confidence" value={`${avgConfidence}%`} />
-          <Metric label="Mean alert latency" value={systemStatus.meanAlertLatency} />
+          <Metric label="Mean edge latency" value={`${systemStatus.edgeLatencyMs} ms`} />
           <Metric label="Cameras online" value={`${systemStatus.camerasOnline}/${systemStatus.camerasTotal}`} />
           <Metric label="Analytics uptime" value={systemStatus.uptime} tone="text-nominal" />
         </div>
