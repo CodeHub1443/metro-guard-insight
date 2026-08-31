@@ -62,7 +62,7 @@ function CameraRig({ focus, resetNonce }: { focus: FocusRequest | null; resetNon
     if (!focus) return;
     const t = new Vector3(focus.position.x, focus.position.y + 1.5, focus.position.z);
     const side = focus.position.z >= 0 ? 1 : -1;
-    const pos = t.clone().add(new Vector3(-11, 13, side * 21));
+    const pos = t.clone().add(new Vector3(-16, 19, side * 30));
     fly(t, pos);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus?.nonce]);
