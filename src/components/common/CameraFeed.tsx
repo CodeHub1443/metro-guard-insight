@@ -20,6 +20,8 @@ export function CameraFeed({
   marked,
   markLabel = "OBJECT",
   box,
+  people,
+  showPeople = true,
   selected,
   onClick,
   className,
@@ -36,6 +38,9 @@ export function CameraFeed({
   marked?: boolean;
   markLabel?: string;
   box?: FeedBox | undefined;
+  /** Person detection boxes; defaults to the scene's known detections. */
+  people?: FeedBox[];
+  showPeople?: boolean;
   selected?: boolean;
   onClick?: () => void;
   className?: string;
@@ -45,6 +50,8 @@ export function CameraFeed({
 }) {
   const offline = status === "OFFLINE" || scene === "offline";
   const image = src ?? imageForScene(scene);
+  const persons = showPeople ? (people ?? peopleForScene(scene)) : [];
+
 
   return (
     <button
