@@ -82,6 +82,17 @@ export function CommandProvider({ children }: { children: ReactNode }) {
     if (ev) setSelectedCameraId(ev.cameraId);
   }, []);
 
+  /**
+   * Selecting a camera keeps the incident panel in step: if an event is
+   * recorded on that camera, it becomes the selected incident.
+   */
+  const selectCamera = useCallback((id: string | null) => {
+    setSelectedCameraId(id);
+    if (!id) return;
+    const ev = allEvents.find((e) => e.cameraId === id);
+    if (ev) setSelectedEventId(ev.id);
+  }, []);
+
   const resetView = useCallback(() => {
     setFocus(null);
     setResetNonce((n) => n + 1);
