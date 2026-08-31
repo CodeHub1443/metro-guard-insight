@@ -39,6 +39,7 @@ export type CameraScene =
   | "platform-empty"
   | "platform-person"
   | "platform-object"
+  | "platform-fire"
   | "concourse"
   | "gates"
   | "corridor"
@@ -51,6 +52,8 @@ export interface EvidenceFrame {
   caption: string;
   scene: CameraScene;
   marked?: boolean;
+  /** Overrides the default detection label on the bounding box. */
+  markLabel?: string;
 }
 
 export interface SecurityEvent {

@@ -1,8 +1,9 @@
 import { AlertTriangle, VideoOff } from "lucide-react";
 
-import { imageForScene, type FeedBox } from "@/data/cctv";
+import { imageForScene, peopleForScene, type FeedBox } from "@/data/cctv";
 import type { CameraScene, CameraStatus } from "@/data/types";
 import { cn } from "@/lib/utils";
+
 
 /**
  * CCTV frame. Renders a realistic surveillance still with the compressed,
@@ -19,6 +20,8 @@ export function CameraFeed({
   marked,
   markLabel = "OBJECT",
   box,
+  people,
+  showPeople = true,
   selected,
   onClick,
   className,
@@ -35,6 +38,9 @@ export function CameraFeed({
   marked?: boolean;
   markLabel?: string;
   box?: FeedBox | undefined;
+  /** Person detection boxes; defaults to the scene's known detections. */
+  people?: FeedBox[] | undefined;
+  showPeople?: boolean;
   selected?: boolean;
   onClick?: () => void;
   className?: string;
@@ -44,6 +50,8 @@ export function CameraFeed({
 }) {
   const offline = status === "OFFLINE" || scene === "offline";
   const image = src ?? imageForScene(scene);
+  const persons = showPeople ? (people ?? peopleForScene(scene)) : [];
+
 
   return (
     <button
@@ -75,6 +83,29 @@ export function CameraFeed({
           />
           {/* compression / low-light noise treatment */}
           <div className="pointer-events-none absolute inset-0 bg-[oklch(0.18_0.02_252)]/25 mix-blend-multiply" />
+
+          {persons.map((p, i) => (
+            <div
+              key={`p-${i}`}
+              className="pointer-events-none absolute border border-primary/80"
+              style={{
+                left: `${p.left}%`,
+                top: `${p.top}%`,
+                width: `${p.width}%`,
+                height: `${p.height}%`,
+              }}
+            >
+              <span
+                className={cn(
+                  "label-tech absolute -top-[12px] left-0 whitespace-nowrap bg-primary/85 px-0.5 text-primary-foreground",
+                  dense ? "text-[7px] leading-[11px]" : "text-[8px] leading-[12px]",
+                )}
+              >
+                person_{i + 1}
+              </span>
+            </div>
+          ))}
+
 
           {marked && box && (
             <div

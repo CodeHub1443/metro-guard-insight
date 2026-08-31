@@ -4,7 +4,9 @@ import { FileText } from "lucide-react";
 import { CameraFeed } from "@/components/common/CameraFeed";
 import { EventStream } from "@/components/panels/EventStream";
 import { Field } from "@/components/common/severity";
+import { sceneObjectBox } from "@/data/cctv";
 import { cameraById } from "@/data/station";
+
 import { useCommand } from "@/state/command-context";
 
 export const Route = createFileRoute("/evidence")({
@@ -60,13 +62,15 @@ function EvidencePage() {
               <figure key={frame.id} className="border border-border bg-background">
                 <CameraFeed
                   scene={frame.scene}
-                  cameraId={e.cameraId}
+                  cameraId={frame.scene === "platform-fire" ? "CAM-018" : e.cameraId}
                   label={frame.id}
                   timestamp={frame.time}
                   marked={frame.marked ?? false}
-                  markLabel={e.object?.toUpperCase() ?? "DETECTION"}
+                  box={sceneObjectBox[frame.scene]}
+                  markLabel={frame.markLabel ?? e.object?.toUpperCase() ?? "DETECTION"}
                   dense
                 />
+
                 <figcaption className="border-t border-border px-2 py-1.5">
                   <div className="font-mono text-[10px] tabular-nums text-muted-foreground">
                     {frame.time}

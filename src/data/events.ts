@@ -35,7 +35,14 @@ export const primaryEvent: SecurityEvent = {
     { id: "FR-02", time: "21:31:14", caption: "Object placed at platform column P2-14", scene: "platform-object", marked: true },
     { id: "FR-03", time: "21:31:20", caption: "Person departs eastbound", scene: "platform-person" },
     { id: "FR-04", time: "21:32:30", caption: "Object stationary — 01:16 elapsed", scene: "platform-object", marked: true },
-    { id: "FR-05", time: "21:34:08", caption: "Unattended condition confirmed — 03:17", scene: "platform-object", marked: true },
+    {
+      id: "FR-05",
+      time: "21:41:33",
+      caption: "Concourse north — fire detected at waste bin",
+      scene: "platform-fire",
+      marked: true,
+      markLabel: "FIRE",
+    },
   ],
 };
 
