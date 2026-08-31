@@ -39,7 +39,7 @@ export function CameraFeed({
   markLabel?: string;
   box?: FeedBox | undefined;
   /** Person detection boxes; defaults to the scene's known detections. */
-  people?: FeedBox[];
+  people?: FeedBox[] | undefined;
   showPeople?: boolean;
   selected?: boolean;
   onClick?: () => void;
