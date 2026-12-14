@@ -15,7 +15,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Unified metro security overview for DMTCL: 3D digital twin, AI context and reasoning, live camera feeds and event memory in one command view.",
+          "Unified metro security overview: 3D digital twin, AI context and reasoning, live camera feeds and event memory in one command view.",
       },
       { property: "og:title", content: "Command Overview — TDI Metro Security Intelligence" },
       {

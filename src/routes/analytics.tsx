@@ -13,7 +13,7 @@ export const Route = createFileRoute("/analytics")({
       {
         name: "description",
         content:
-          "Station analytics for DMTCL: crowd density by zone, sensor network readings, detection performance and response timing across the security estate.",
+          "Station analytics: crowd density by zone, sensor network readings, detection performance and response timing across the security estate.",
       },
       { property: "og:title", content: "Analytics — TDI Metro Security Intelligence" },
       {

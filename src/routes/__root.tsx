@@ -10,7 +10,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MobileAlert } from "@/components/panels/MobileAlert";
 import { CommandShell } from "@/components/shell/CommandShell";
 import { CommandProvider } from "@/state/command-context";
@@ -41,7 +40,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
+    console.error(error);
   }, [error]);
 
   return (
@@ -80,13 +79,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "TDI Metro Security Intelligence — DMTCL Command Center" },
+      { name: "theme-color", content: "#0B0F14" },
+      { title: "TDI Metro Security Intelligence — Command Center" },
       {
         name: "description",
         content:
           "Conceptual metro security intelligence command center for Dhaka Mass Transit Company Limited: digital twin, AI context and reasoning, live camera feeds and event memory.",
       },
-      { name: "author", content: "TDI" },
+      { name: "author", content: "Tanvir Tabassum · TDI" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -115,6 +115,9 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
+        <div role="note" aria-label="Demo with simulated data" style={{ position: "fixed", left: "50%", bottom: 10, transform: "translateX(-50%)", zIndex: 2147483000, pointerEvents: "none", padding: "4px 10px", borderRadius: 999, background: "rgba(10,12,16,.72)", border: "1px solid rgba(255,255,255,.14)", color: "rgba(255,255,255,.78)", font: "600 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace", letterSpacing: ".12em", backdropFilter: "blur(6px)" }}>
+          DEMO · SIMULATED DATA
+        </div>
         <Scripts />
       </body>
     </html>
